@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette Forge — Color palette generator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <div>
+      <h1>Palette Forge</h1>
+      <p class="subtitle">Five-swatch palettes from harmony rules — click a swatch to copy its hex.</p>
+    </div>
+    <div class="header-actions">
+      <button id="export-css" class="btn" type="button">Export CSS</button>
+      <button id="export-json" class="btn" type="button">Export JSON</button>
+    </div>
+  </header>
+
+  <section class="control-bar" aria-label="Palette controls">
+    <label class="control">
+      <span>Base color</span>
+      <input id="base-color" type="color" value="#4a90d9" aria-label="Base color">
+      <code id="base-hex" class="hex-label">#4a90d9</code>
+    </label>
+    <label class="control">
+      <span>Harmony</span>
+      <select id="harmony" aria-label="Harmony mode">
+        <option value="complementary">Complementary</option>
+        <option value="analogous">Analogous</option>
+        <option value="triadic">Triadic</option>
+        <option value="split-complementary">Split-complementary</option>
+        <option value="tetradic">Tetradic</option>
+        <option value="monochromatic">Monochromatic</option>
+      </select>
+    </label>
+    <button id="randomize" class="btn btn-primary" type="button">Randomize</button>
+    <span id="status" class="status" role="status"></span>
+  </section>
+
+  <main>
+    <div id="palette" class="palette" aria-label="Generated palette"></div>
+
+    <section class="saved" aria-label="Saved palettes">
+      <h2>Saved palettes</h2>
+      <div class="save-row">
+        <input id="save-name" type="text" placeholder="Palette name…" maxlength="40" aria-label="Palette name">
+        <button id="save-btn" class="btn" type="button">Save current</button>
+      </div>
+      <ul id="saved-list" class="saved-list"></ul>
+      <p id="saved-empty" class="empty">No saved palettes yet. Save one to keep it here.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>100% offline. Harmony math + WCAG contrast in <code>logic.js</code> — run <code>node --test test.mjs</code> to verify.</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
